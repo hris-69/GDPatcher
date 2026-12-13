@@ -11,11 +11,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Install Clang
+        run: choco install llvm --version=22.1.0 -y
+
       - name: Configure
         run: cmake --preset release
 
       - name: Build
-        run: cmake --build build
+        run: cmake --build --preset release
 
       - name: Upload executable
         uses: actions/upload-artifact@v4
