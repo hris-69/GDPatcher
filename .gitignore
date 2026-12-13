@@ -1,0 +1,4 @@
+*.so
+*.patched
+*.exe
+/build
